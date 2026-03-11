@@ -21,5 +21,13 @@ setup(
         "holosoma_inference",
         "pyyaml",
     ],
+    extras_require={
+        "ros2": ["rclpy", "std_msgs"],
+    },
+    entry_points={
+        "holosoma.sdk": [
+            "ros2_unitree = holosoma_inference_ext.sdk.ros2_interface:_create_ros2_interface",
+        ],
+    },
     python_requires=">=3.8",
 )
